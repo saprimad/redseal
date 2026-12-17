@@ -81,4 +81,4 @@ No AI, transcription, automated qualitative coding or LLM integrations are in sc
 
 ## Status
 
-Planning / pre-MVP. No production application or verification service has been implemented yet.
+Version 0.1: synthetic-data MVP implemented on the `dev` branch. Core tests, Next.js build, HTTP integration and mobile browser review flow passed locally. See [DEVELOPMENT.md](DEVELOPMENT.md) for setup, test commands and limitations. Production deployment, external PostgreSQL and S3 integration testing, operational hardening and institutional approval remain pending. Do not upload real participant data yet.
