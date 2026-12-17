@@ -14,8 +14,10 @@ const loginThrottle=()=>{
 export async function POST(req:NextRequest,ctx:{params:Promise<{path:string[]}>}){
  try{
   const cfg=configuration(),action=(await ctx.params).path.join('/')
-  const origin=cfg.origin||new URL(req.url).origin
-  if(req.headers.get('origin')!==origin)return json({error:'Invalid request origin'},403)
+  const origin=cfg.origin,requestOrigin=req.headers.get('origin')
+  const isParticipant=['participant/inspect','participant/document','participant/submit'].includes(action)
+  const publicRequest=!!cfg.publicOrigin&&requestOrigin===cfg.publicOrigin
+  if((requestOrigin!==origin&&!publicRequest)||(publicRequest&&!isParticipant))return json({error:'Invalid request origin'},403)
   if(Number(req.headers.get('content-length')||0)>12*1024*1024)return json({error:'Request too large'},413)
   if(action==='login'){
    if(loginThrottle())return json({error:'Too many attempts. Try again shortly.'},429)
@@ -26,7 +28,6 @@ export async function POST(req:NextRequest,ctx:{params:Promise<{path:string[]}>}
    return res
   }
   if(action==='logout'){const res=json({ok:true});res.cookies.delete('redseal_session');return res}
-  const isParticipant=['participant/inspect','participant/document','participant/submit'].includes(action)
   if(!isParticipant&&!validSession(cfg.secret,req.cookies.get('redseal_session')?.value||''))return json({error:'Sign in required'},401)
   const svc=await getService()
   if(action==='upload'){
@@ -36,13 +37,13 @@ export async function POST(req:NextRequest,ctx:{params:Promise<{path:string[]}>}
   }
   const data=await req.json()
   switch(action){
-   case 'dashboard':return json(await svc.dashboard())
+   case 'dashboard':return json({...await svc.dashboard(),publicLinkEnabled:!!cfg.publicOrigin})
    case 'project':return json(await svc.createProject(data.title))
-   case 'invite':return json(await svc.invite(data.versionId,data.method,data.days))
+   case 'invite':{if(data.publicDemo===true&&!cfg.publicOrigin)return json({error:'Public demo unavailable'},400);const result=await svc.invite(data.versionId,data.method,data.days,data.publicDemo===true);return json({...result,reviewOrigin:result.publicDemo?cfg.publicOrigin:cfg.origin})}
    case 'revoke':return json(await svc.revoke(data.id))
-   case 'participant/inspect':return json(await svc.inspect(data.token))
-   case 'participant/document':return new Response(new Uint8Array(await svc.document(data.token)),{headers:{...headers,'Content-Type':'application/pdf'}})
-   case 'participant/submit':return json(await svc.submit(data.token,data))
+   case 'participant/inspect':return json(await svc.inspect(data.token,publicRequest))
+   case 'participant/document':return new Response(new Uint8Array(await svc.document(data.token,publicRequest)),{headers:{...headers,'Content-Type':'application/pdf'}})
+   case 'participant/submit':return json(await svc.submit(data.token,data,publicRequest))
    case 'record/json':return json(await svc.record(data.id))
    case 'record/confirmed-copy':return new Response(new Uint8Array(await svc.confirmedCopy(data.id)),{headers:{...headers,'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="redseal-confirmed-document.pdf"'}})
    case 'record/pdf':return new Response(new Uint8Array(await svc.report(data.id)),{headers:{...headers,'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="redseal-verification.pdf"'}})
