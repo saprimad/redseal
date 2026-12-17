@@ -1,0 +1,27 @@
+# Synthetic-data-only demonstration. Do not use for real research documents.
+services:
+  redseal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${REDSEAL_BIND_IP:-127.0.0.1}:${REDSEAL_DEMO_PORT:-18082}:3000"
+    environment:
+      REDSEAL_MODE: demo
+      REDSEAL_ORIGIN: "${REDSEAL_ORIGIN:?Set the exact demo origin}"
+      RESEARCHER_PASSWORD: "${RESEARCHER_PASSWORD:?Set a researcher password}"
+      SESSION_SECRET: "${SESSION_SECRET:?Set a random session secret}"
+      REDSEAL_DATA_DIR: /app/.redseal-data
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - redseal_demo_data:/app/.redseal-data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+volumes:
+  redseal_demo_data:
