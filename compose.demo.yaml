@@ -15,6 +15,12 @@ services:
       RESEARCHER_PASSWORD: "${RESEARCHER_PASSWORD:?Set a researcher password}"
       SESSION_SECRET: "${SESSION_SECRET:?Set a random session secret}"
       REDSEAL_DATA_DIR: /app/.redseal-data
+      REDSEAL_NOTIFICATION_TO: "${REDSEAL_NOTIFICATION_TO:-}"
+      REDSEAL_SMTP_HOST: "${REDSEAL_SMTP_HOST:-}"
+      REDSEAL_SMTP_PORT: "${REDSEAL_SMTP_PORT:-587}"
+      REDSEAL_SMTP_USER: "${REDSEAL_SMTP_USER:-}"
+      REDSEAL_SMTP_PASSWORD: "${REDSEAL_SMTP_PASSWORD:-}"
+      REDSEAL_SMTP_FROM: "${REDSEAL_SMTP_FROM:-}"
       NEXT_TELEMETRY_DISABLED: "1"
     volumes:
       - redseal_demo_data:/app/.redseal-data
@@ -26,3 +32,4 @@ services:
       start_period: 30s
 volumes:
   redseal_demo_data:
+
