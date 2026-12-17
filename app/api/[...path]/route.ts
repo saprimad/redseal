@@ -1,0 +1,56 @@
+import { NextRequest, NextResponse } from 'next/server'
+import { configuration,getService } from '../../../lib/runtime.mjs'
+import { checkPassword,signSession,validSession,HttpError } from '../../../lib/core.mjs'
+export const runtime='nodejs'
+export const dynamic='force-dynamic'
+const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'}
+const json=(data:unknown,status=200)=>NextResponse.json(data,{status,headers})
+const failures:{time:number}[]=[]
+const loginThrottle=()=>{
+ const now=Date.now()
+ while(failures.length&&failures[0].time<now-60000)failures.shift()
+ return failures.length>=8
+}
+export async function POST(req:NextRequest,ctx:{params:Promise<{path:string[]}>}){
+ try{
+  const cfg=configuration(),action=(await ctx.params).path.join('/')
+  const origin=cfg.origin||new URL(req.url).origin
+  if(req.headers.get('origin')!==origin)return json({error:'Invalid request origin'},403)
+  if(Number(req.headers.get('content-length')||0)>12*1024*1024)return json({error:'Request too large'},413)
+  if(action==='login'){
+   if(loginThrottle())return json({error:'Too many attempts. Try again shortly.'},429)
+   const data=await req.json()
+   if(!checkPassword(data.password,cfg.password)){failures.push({time:Date.now()});return json({error:'Invalid credentials'},401)}
+   const res=json({ok:true})
+   res.cookies.set('redseal_session',signSession(cfg.secret),{httpOnly:true,sameSite:'strict',secure:cfg.secure,path:'/',maxAge:8*3600})
+   return res
+  }
+  if(action==='logout'){const res=json({ok:true});res.cookies.delete('redseal_session');return res}
+  const isParticipant=['participant/inspect','participant/document','participant/submit'].includes(action)
+  if(!isParticipant&&!validSession(cfg.secret,req.cookies.get('redseal_session')?.value||''))return json({error:'Sign in required'},401)
+  const svc=await getService()
+  if(action==='upload'){
+   const form=await req.formData(),file=form.get('file')
+   if(!(file instanceof File)||file.size>10*1024*1024)return json({error:'A PDF of up to 10 MB is required'},400)
+   return json(await svc.upload({projectId:form.get('projectId'),documentId:form.get('documentId')||null,title:form.get('title'),participant:form.get('participant'),bytes:Buffer.from(await file.arrayBuffer())}))
+  }
+  const data=await req.json()
+  switch(action){
+   case 'dashboard':return json(await svc.dashboard())
+   case 'project':return json(await svc.createProject(data.title))
+   case 'invite':return json(await svc.invite(data.versionId,data.method,data.days))
+   case 'revoke':return json(await svc.revoke(data.id))
+   case 'participant/inspect':return json(await svc.inspect(data.token))
+   case 'participant/document':return new Response(new Uint8Array(await svc.document(data.token)),{headers:{...headers,'Content-Type':'application/pdf'}})
+   case 'participant/submit':return json(await svc.submit(data.token,data))
+   case 'record/json':return json(await svc.record(data.id))
+   case 'record/pdf':return new Response(new Uint8Array(await svc.report(data.id)),{headers:{...headers,'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="redseal-verification.pdf"'}})
+   default:return json({error:'Not found'},404)
+  }
+ }catch(err:any){
+  if(err instanceof HttpError)return json({error:err.message},err.status)
+  if(err instanceof SyntaxError)return json({error:'Invalid request'},400)
+  console.error('RedSeal request failed:',err?.name||'Error')
+  return json({error:'Service unavailable. Check configuration or retry.'},500)
+ }
+}
