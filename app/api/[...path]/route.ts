@@ -44,6 +44,7 @@ export async function POST(req:NextRequest,ctx:{params:Promise<{path:string[]}>}
    case 'participant/document':return new Response(new Uint8Array(await svc.document(data.token)),{headers:{...headers,'Content-Type':'application/pdf'}})
    case 'participant/submit':return json(await svc.submit(data.token,data))
    case 'record/json':return json(await svc.record(data.id))
+   case 'record/confirmed-copy':return new Response(new Uint8Array(await svc.confirmedCopy(data.id)),{headers:{...headers,'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="redseal-confirmed-document.pdf"'}})
    case 'record/pdf':return new Response(new Uint8Array(await svc.report(data.id)),{headers:{...headers,'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="redseal-verification.pdf"'}})
    default:return json({error:'Not found'},404)
   }
