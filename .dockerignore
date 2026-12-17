@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+.git
+.env
+.env.*
+!.env.example
+.redseal-data
+**/*.log
+public/pdf.worker.min.mjs
+*.tsbuildinfo
+next-env.d.ts
