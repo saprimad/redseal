@@ -1,6 +1,8 @@
 import {chromium} from 'playwright-core'
 import {PDFDocument,StandardFonts} from 'pdf-lib'
 import assert from 'node:assert/strict'
+import {readFile,mkdir} from 'node:fs/promises'
+import path from 'node:path'
 const origin=process.env.TEST_ORIGIN||'http://127.0.0.1:3017',password=process.env.TEST_RESEARCHER_PASSWORD
 if(!password)throw new Error('TEST_RESEARCHER_PASSWORD is required. Test exclusively against synthetic demo data.')
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']})
@@ -46,6 +48,14 @@ try{
  await admin.reload();await admin.getByRole('heading',{name:'Researcher workspace'}).waitFor()
  const reviewed=admin.locator('.doc-card').filter({hasText:'Fictional interview summary'}).first();await reviewed.getByText('Confirmed',{exact:true}).waitFor()
  const downloadPromise=admin.waitForEvent('download');await reviewed.getByRole('button',{name:'PDF record'}).click();const dl=await downloadPromise;assert.match(dl.suggestedFilename(),/\.pdf$/)
+ const copyPromise=admin.waitForEvent('download');await reviewed.getByRole('button',{name:'Confirmed document'}).click();const confirmedCopy=await copyPromise
+ assert.match(confirmedCopy.suggestedFilename(),/^RedSeal-Confirmed-.*\.pdf$/)
+ const recordBytes=await readFile(await dl.path()),copyBytes=await readFile(await confirmedCopy.path())
+ assert.equal((await PDFDocument.load(recordBytes)).getPageCount(),1)
+ assert.equal((await PDFDocument.load(copyBytes)).getPageCount(),2)
+ if(process.env.TEST_OUTPUT_DIR){
+  await mkdir(process.env.TEST_OUTPUT_DIR,{recursive:true});await dl.saveAs(path.join(process.env.TEST_OUTPUT_DIR,'synthetic-record.pdf'));await confirmedCopy.saveAs(path.join(process.env.TEST_OUTPUT_DIR,'synthetic-confirmed-copy.pdf'))
+ }
  assert.deepEqual(errors,[])
- console.log('Browser flow passed: protected API, project, upload, invitation, mobile BM PDF, checkbox + signature, record export.')
+ console.log('Browser flow passed: protected API, project, upload, invitation, mobile BM PDF, checkbox + signature, record and confirmed-copy exports.')
 }finally{await browser.close()}
