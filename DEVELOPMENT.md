@@ -1,4 +1,4 @@
-# RedSeal v0.1 — synthetic-data MVP
+# RedSeal v0.2 — synthetic-data MVP
 
 This is an initial implementation, not a production-ready service. Do not enter participant data or send actual invitations until the research protocol, security and deployment arrangements have been approved.
 
@@ -23,13 +23,19 @@ The local demo uses PGlite (embedded PostgreSQL) and private filesystem storage 
 
 The test credentials, database and PDFs must never be used for a real study.
 
+## Confirmed document export (v0.2)
+
+For a completed **Confirmed** decision, use **Confirmed document** (BM: **Dokumen disahkan**) in the researcher dashboard. RedSeal checks the exact original document's stored SHA-256 before generating a derived PDF. The output contains the reviewed document pages followed by a clearly labelled RedSeal confirmation record with the recorded declaration, drawn signature if collected, MYT and UTC submission times, and technical identifiers. The original stored file remains unchanged. Corrections and declined decisions cannot produce a confirmed document. The separate PDF record and JSON record remain available.
+
+The exported copy is not a cryptographically signed PDF; reserialising a PDF can affect existing digital signatures or specialised PDF features. The confirmation stamp documents the recorded participant response, not independent identity or scientific validation. Normal short records fit one A4 verification page; longer content may need continuation pages. Output text follows the recorded response language.
+
 ## Current limitations and next steps
 
 - Single researcher account per instance; no multi-user role or multi-tenant support yet.
 - Invitation possession is not proof of participant identity. An independent identity check is not yet implemented.
 - In-memory login attempt throttling is a demo measure, not a distributed abuse-protection mechanism. Production needs a hardened reverse proxy, threat model, access-control review, durable rate limiting, session revocation, malware policy and operational monitoring.
 - PDF and signature uploads have basic validation. A drawn electronic signature is an acknowledgement record, not a certificate-backed digital signature.
-- The full JSON verification record retains exact text; PDF export uses a limited character set and reports substitutions.
+- The full JSON verification record retains exact text; PDF export uses embedded standard-font character coverage and reports unsupported-character substitutions.
 - Current uploads are scoped to one participant per document. Duplicate invitations are possible by design; revoke superseded invitations when issuing a replacement. Automatic invitation supersession, reminder delivery, CSV status export, retention/deletion and consent withdrawal tools are pending.
 - External PostgreSQL/S3 integration, Docker Compose, backups, production HTTPS, recovery and institutional security testing are pending.
 - No AI integrations. No actual participant invitations sent or real participant documents used.
