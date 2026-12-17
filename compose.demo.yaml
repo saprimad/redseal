@@ -11,6 +11,7 @@ services:
     environment:
       REDSEAL_MODE: demo
       REDSEAL_ORIGIN: "${REDSEAL_ORIGIN:?Set the exact demo origin}"
+      REDSEAL_PUBLIC_ORIGIN: "${REDSEAL_PUBLIC_ORIGIN:-}"
       RESEARCHER_PASSWORD: "${RESEARCHER_PASSWORD:?Set a researcher password}"
       SESSION_SECRET: "${SESSION_SECRET:?Set a random session secret}"
       REDSEAL_DATA_DIR: /app/.redseal-data
