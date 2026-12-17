@@ -72,6 +72,8 @@ No AI, transcription, automated qualitative coding or LLM integrations are in sc
 
 ## Product roadmap
 
+The development candidate includes a first implementation of record management, notifications, notice/declaration snapshots, and project exports. See [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md) for the implemented scope, tests and remaining release gates.
+
 See [ROADMAP.md](ROADMAP.md) for the recorded requirements, release gates and Malaysian legal/privacy considerations:
 
 - **v0.4 (planned):** Record management, participant/recipient tracker, researcher email notifications and privacy foundations.
@@ -92,3 +94,4 @@ These are planned features, not current release capabilities. RedSeal does not c
 ## Status
 
 Version 0.3: synthetic-data MVP implemented on the `dev` branch. Core tests, Next.js build, HTTP integration and mobile browser review flow passed locally. See [DEVELOPMENT.md](DEVELOPMENT.md) for setup, test commands and limitations. See [PUBLIC_DEMO.md](PUBLIC_DEMO.md) for the opt-in public participant-only DEMO gateway and shorter invitation links. Production deployment, external PostgreSQL and S3 integration testing, operational hardening and institutional approval remain pending. Do not upload real participant data yet.
+

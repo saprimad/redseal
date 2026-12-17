@@ -37,13 +37,26 @@ export async function POST(req:NextRequest,ctx:{params:Promise<{path:string[]}>}
   }
   const data=await req.json()
   switch(action){
-   case 'dashboard':return json({...await svc.dashboard(),publicLinkEnabled:!!cfg.publicOrigin})
+   case 'dashboard':return json({...await svc.dashboard(),publicLinkEnabled:!!cfg.publicOrigin,demoDeletionEnabled:cfg.mode==='demo',notifications:await svc.notificationStatus()})
    case 'project':return json(await svc.createProject(data.title))
+   case 'project/csv':return new Response(new Uint8Array(await svc.projectCsv(data.id)),{headers:{...headers,'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="redseal-status.csv"'}})
+   case 'project/export':return new Response(new Uint8Array(await svc.projectExport(data.id)),{headers:{...headers,'Content-Type':'application/zip','Content-Disposition':'attachment; filename="redseal-project.zip"'}})
+   case 'project/template':return json(await svc.setTemplate(data.id,data.key,data.en,data.ms))
+   case 'project/privacy-notice':return json(await svc.setPrivacyNotice(data.id,data.en,data.ms))
+   case 'project/rename':return json(await svc.renameProject(data.id,data.title))
+   case 'document/rename':return json(await svc.renameDocument(data.id,data.title))
+   case 'project/archive':return json(await svc.archiveProject(data.id,data.archived))
+   case 'document/archive':return json(await svc.archiveDocument(data.id,data.archived))
+   case 'project/delete-empty':return json(await svc.deleteEmptyProject(data.id,data.confirm))
+   case 'document/delete-demo':return json(await svc.deleteDemoDocument(data.id,data.confirm))
+   case 'document/retry-demo-deletion':return json(await svc.retryDemoDeletions())
+   case 'notifications/test':return json(await svc.testNotification())
+   case 'notifications/status':return json(await svc.notificationStatus())
    case 'invite':{if(data.publicDemo===true&&!cfg.publicOrigin)return json({error:'Public demo unavailable'},400);const result=await svc.invite(data.versionId,data.method,data.days,data.publicDemo===true);return json({...result,reviewOrigin:result.publicDemo?cfg.publicOrigin:cfg.origin})}
    case 'revoke':return json(await svc.revoke(data.id))
    case 'participant/inspect':return json(await svc.inspect(data.token,publicRequest))
    case 'participant/document':return new Response(new Uint8Array(await svc.document(data.token,publicRequest)),{headers:{...headers,'Content-Type':'application/pdf'}})
-   case 'participant/submit':return json(await svc.submit(data.token,data,publicRequest))
+   case 'participant/submit':{const result=await svc.submit(data.token,data,publicRequest);void svc.kickNotifications();return json(result)}
    case 'record/json':return json(await svc.record(data.id))
    case 'record/confirmed-copy':return new Response(new Uint8Array(await svc.confirmedCopy(data.id)),{headers:{...headers,'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="redseal-confirmed-document.pdf"'}})
    case 'record/pdf':return new Response(new Uint8Array(await svc.report(data.id)),{headers:{...headers,'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="redseal-verification.pdf"'}})
@@ -56,3 +69,4 @@ export async function POST(req:NextRequest,ctx:{params:Promise<{path:string[]}>}
   return json({error:'Service unavailable. Check configuration or retry.'},500)
  }
 }
+
