@@ -15,7 +15,7 @@ RedSeal is a self-hosted, mobile-friendly platform for researchers to invite par
 - Select acknowledgement, handwritten electronic signature, or both.
 - Monitor invitations and review decisions; revoke or reissue invitations.
 - Review correction requests and issue revised documents without overwriting prior records.
-- Export a PDF verification record and a project-level status report.
+- Export a branded PDF verification record and JSON record. For confirmed decisions, export a derived document containing the reviewed PDF pages followed by the RedSeal confirmation page; the original bytes stay unchanged. A project-level status report remains planned.
 
 ### Participant portal
 - Open the individual review invitation on a phone, tablet or computer.
@@ -81,4 +81,4 @@ No AI, transcription, automated qualitative coding or LLM integrations are in sc
 
 ## Status
 
-Version 0.1: synthetic-data MVP implemented on the `dev` branch. Core tests, Next.js build, HTTP integration and mobile browser review flow passed locally. See [DEVELOPMENT.md](DEVELOPMENT.md) for setup, test commands and limitations. Production deployment, external PostgreSQL and S3 integration testing, operational hardening and institutional approval remain pending. Do not upload real participant data yet.
+Version 0.2: synthetic-data MVP implemented on the `dev` branch. Core tests, Next.js build, HTTP integration and mobile browser review flow passed locally. See [DEVELOPMENT.md](DEVELOPMENT.md) for setup, test commands and limitations. Production deployment, external PostgreSQL and S3 integration testing, operational hardening and institutional approval remain pending. Do not upload real participant data yet.
