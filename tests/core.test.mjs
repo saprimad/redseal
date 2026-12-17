@@ -13,6 +13,7 @@ test('version-bound review, private access, correction, revocation, report and i
  const b=await svc.upload({projectId:p.id,title:'Synthetic transcript B',participant:'P002',bytes})
  assert.equal(a.sha256,hash(bytes))
  const ai=await svc.invite(a.id,'checkbox',14),bi=await svc.invite(b.id,'both',7)
+ assert.equal(ai.token.length,22);await assert.rejects(svc.inspect(ai.token,true),{status:404});await assert.rejects(svc.document(ai.token,true),{status:404});
  const inspected=await svc.inspect(ai.token);assert.equal(inspected.participant,'P001');assert.equal(inspected.version_id,a.id);assert.equal('storage_key' in inspected,false)
  await assert.rejects(svc.inspect('bogus'),{status:404})
  assert.deepEqual(await svc.document(ai.token),bytes)
@@ -25,7 +26,7 @@ test('version-bound review, private access, correction, revocation, report and i
  const repeat=await svc.submit(ai.token,{...base,decision:'confirmed',acknowledgement:true});assert.equal(repeat.id,correction.id);assert.equal(repeat.alreadySubmitted,true)
  await assert.rejects(svc.document(ai.token),{status:409})
  const a2=await svc.upload({documentId:a.documentId,bytes});assert.equal(a2.version,2);assert.notEqual(a2.id,a.id)
- const revised=await svc.invite(a2.id,'checkbox',7)
+ const revised=await svc.invite(a2.id,'checkbox',7,true);assert.equal((await svc.inspect(revised.token,true)).participant,'P001')
  const confirmed=await svc.submit(revised.token,{versionId:a2.id,sha256:a2.sha256,language:'en',decision:'confirmed',acknowledgement:true})
  const record=await svc.record(confirmed.id);assert.equal(record.version,2);assert.equal(record.sha256,a2.sha256);assert.ok(record.event_id)
  const report=await svc.report(confirmed.id);assert.equal(report.subarray(0,5).toString(),'%PDF-')
