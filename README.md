@@ -1,10 +1,10 @@
 # RedSeal
 
-**Remote Research Document Verification**
+**Remote Document Verification**
 
 Review. Confirm. Seal.
 
-RedSeal is a self-hosted, mobile-friendly platform for researchers to invite participants to review and confirm research documents remotely. It supports participant validation (including transcript or interview-summary review, where appropriate) without requiring participant accounts or AI.
+RedSeal is a self-hosted, mobile-friendly platform for remote document review and confirmation. Its current research-focused MVP supports participant validation (including transcript or interview-summary review, where appropriate) without requiring participant accounts or AI. General-purpose verification templates for academic, administrative, training and other document-review workflows are planned; see the [product roadmap](ROADMAP.md).
 
 ## MVP scope
 
@@ -69,6 +69,16 @@ No AI, transcription, automated qualitative coding or LLM integrations are in sc
 - Collect the minimum personal data required by the approved study protocol.
 - Use synthetic documents and participants for demos, tests and public repository examples.
 - Production use with real participants requires appropriate institutional approval, security testing and an agreed data-handling process.
+
+## Product roadmap
+
+See [ROADMAP.md](ROADMAP.md) for the recorded requirements, release gates and Malaysian legal/privacy considerations:
+
+- **v0.4 (planned):** Record management, participant/recipient tracker, researcher email notifications and privacy foundations.
+- **v0.5 (planned):** General verification templates, bulk workflow, reminders and project export.
+- **v0.6 (planned):** Security assessment, identity and data controls, and production readiness.
+
+These are planned features, not current release capabilities. RedSeal does not claim PDPA certification, independent identity verification or statutory digital-signature certification. Continue to use synthetic documents in DEMO until an appropriate production deployment and institutional/data-handling approvals are in place.
 
 ## Development milestones
 
