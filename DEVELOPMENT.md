@@ -1,4 +1,4 @@
-# RedSeal v0.2 — synthetic-data MVP
+# RedSeal v0.3 — synthetic-data MVP
 
 This is an initial implementation, not a production-ready service. Do not enter participant data or send actual invitations until the research protocol, security and deployment arrangements have been approved.
 
@@ -28,6 +28,10 @@ The test credentials, database and PDFs must never be used for a real study.
 For a completed **Confirmed** decision, use **Confirmed document** (BM: **Dokumen disahkan**) in the researcher dashboard. RedSeal checks the exact original document's stored SHA-256 before generating a derived PDF. The output contains the reviewed document pages followed by a clearly labelled RedSeal confirmation record with the recorded declaration, drawn signature if collected, MYT and UTC submission times, and technical identifiers. The original stored file remains unchanged. Corrections and declined decisions cannot produce a confirmed document. The separate PDF record and JSON record remain available.
 
 The exported copy is not a cryptographically signed PDF; reserialising a PDF can affect existing digital signatures or specialised PDF features. The confirmation stamp documents the recorded participant response, not independent identity or scientific validation. Normal short records fit one A4 verification page; longer content may need continuation pages. Output text follows the recorded response language.
+
+## Public participant DEMO (v0.3)
+
+See PUBLIC_DEMO.md. New links use a 22-character random invitation token and a dedicated participant route. Public invitations are opt-in, demo-only, and served through a participant-only gateway. Existing private links retain their access restrictions.
 
 ## Current limitations and next steps
 
