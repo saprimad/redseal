@@ -1,6 +1,6 @@
 # Development increment — record management and research workflow
 
-This increment is a development candidate, not a promoted DEMO or production release. It remains synthetic-only.
+This increment is a development preview for synthetic DEMO only. Initial promotion of f057f59 was attempted on MSI and rolled back after a container startup permission failure; a dev-only packaging hotfix is awaiting an isolated runtime probe. This is not a production release.
 
 ## Implemented in this increment
 
@@ -33,12 +33,16 @@ Run:
 - 12 automated unit/integration tests passed, including existing version-bound review and gateway allowlist tests.
 - Next.js production build and TypeScript passed.
 - Original HTTP smoke test and new management HTTP test passed against separately created synthetic local databases.
-- Browser test was attempted but the system Chromium executable was missing; this is not a browser pass. Actual SMTP inbox delivery, external gateway/phone access and previous-volume migration are pending.
+- Subsequently, a compatible Chromium test binary was obtained: local public HTTPS/mobile BM signing and management browser flows passed. Synthetic on-disk v0.3 → v0.4 migration and legacy record access after rollback passed. Actual SMTP inbox delivery and external MSI phone verification remain pending.
 - A fresh nested DEMO data directory initially failed to initialise, so directory creation was fixed and HTTP tests rerun successfully.
 - No real participant data, actual SMTP recipient, credentials or deployment changes were used.
+
+## MSI packaging hotfix (17 December 2026)
+
+The approved demo build succeeded, but startup returned `EACCES` on `/app/package.json` as non-root `node`. The updater intentionally sets `umask 077` for worktrees, and the previous Dockerfile copied files with their restrictive permissions while leaving them owned by root. The hotfix assigns copied source and manifests to `node`, creates `/app` with the correct ownership, and runs dependency install, build, runtime-read checks and start as that non-root user. The old v0.3 image was restored successfully. Validate the new image in a separate network-isolated container without the existing demo volume before promoting. Never remove the existing public gateway or reset permissions/volumes. The dev hotfix changes packaging only; Docker runtime verification on MSI is pending.
 
 ## Outstanding release gates
 
 See ROADMAP.md for fuller requirements. Bulk PDF upload/preview, reusable duplication, authorised WhatsApp workflow and reminders, optional daily summaries, organisation branding, formal retention/withdrawal/erasure policies, configured incident response, backup/restore drills, production access/identity controls, external PostgreSQL/S3 integration, independent security review and institutional/ethics approval remain outstanding. Privacy text must be reviewed and supplied per project. No claim of legal certification or production readiness is authorised.
 
-Do not promote this candidate until integration and browser testing, persistence migration and actual SMTP inbox testing (synthetic only) are satisfactory.
+Do not promote the packaging hotfix until the isolated MSI image starts successfully and responds to a root health request. SMTP must remain disabled unless privately configured and tested with synthetic data. Confirm the actual MSI deployment and external phone flow after promotion.
