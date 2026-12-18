@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc"><title id="title">RedSeal | Document verification workflow</title><desc id="desc">Version-bound remote review · implemented core workflow and v0.4 candidate extensions</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#68737F"/></marker><marker id="redarrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#8A2635"/></marker></defs><rect width="1200" height="900" fill="white"/><g font-family="Arial,Helvetica,sans-serif">
+<text x="32" y="40" font-size="27" font-weight="700" fill="#8A2635" text-anchor="start">RedSeal | Document verification workflow</text>
+<text x="32" y="65" font-size="15" font-weight="400" fill="#5B6470" text-anchor="start">Version-bound remote review · implemented core workflow and v0.4 candidate extensions</text>
+<path d="M32 80H1168" stroke="#D9DEE3" stroke-width="1.5"/>
+<rect x="30" y="100" width="350" height="718" rx="10" fill="#F2F4F6" stroke="#B4BEC6" stroke-width="1.5"/>
+<text x="46" y="126" font-size="15" font-weight="700" fill="#5B6470" text-anchor="start">RESEARCHER · PRIVATE WORKSPACE</text>
+<rect x="425" y="100" width="350" height="718" rx="10" fill="#F2F4F6" stroke="#B4BEC6" stroke-width="1.5"/>
+<text x="441" y="126" font-size="15" font-weight="700" fill="#5B6470" text-anchor="start">RECIPIENT · BILINGUAL PORTAL</text>
+<rect x="820" y="100" width="350" height="718" rx="10" fill="#F2F4F6" stroke="#B4BEC6" stroke-width="1.5"/>
+<text x="836" y="126" font-size="15" font-weight="700" fill="#5B6470" text-anchor="start">EVIDENCE · PRIVATE RECORDS</text>
+<rect x="52" y="150" width="306" height="84" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="205" y="179" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Prepare document</text>
+<text x="205" y="201" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Pseudonymous recipient ID</text>
+<text x="205" y="220" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Upload PDF · select project</text>
+<rect x="52" y="268" width="306" height="84" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="205" y="297" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Create immutable version</text>
+<text x="205" y="319" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">SHA-256 · version ID</text>
+<text x="205" y="338" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Store original bytes</text>
+<rect x="52" y="385" width="306" height="100" rx="6" fill="#8A2635" stroke="#8A2635" stroke-width="1.5"/>
+<text x="205" y="422" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Issue invitation</text>
+<text x="205" y="444" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">Select acknowledgement / signature</text>
+<text x="205" y="463" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">Expiry · private or opt-in public</text>
+<rect x="447" y="385" width="306" height="100" rx="6" fill="#EAF2F7" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="600" y="422" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Open individual link</text>
+<text x="600" y="444" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Token validity · access boundary</text>
+<text x="600" y="463" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Review exact PDF in EN / BM</text>
+<rect x="447" y="521" width="306" height="86" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="600" y="551" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Choose a response</text>
+<text x="600" y="573" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Confirmation is voluntary</text>
+<text x="600" y="592" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Privacy notice where configured</text>
+<rect x="445" y="644" width="100" height="94" rx="6" fill="#E9F4EC" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="495" y="678" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Confirm</text>
+<text x="495" y="700" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Configured</text>
+<text x="495" y="719" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">method</text>
+<rect x="553" y="644" width="100" height="94" rx="6" fill="#FFF3DC" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="603" y="678" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Correct</text>
+<text x="603" y="700" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Comment</text>
+<text x="603" y="719" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">required</text>
+<rect x="661" y="644" width="96" height="94" rx="6" fill="#F2F4F6" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="709" y="678" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Decline</text>
+<text x="709" y="700" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">No forced</text>
+<text x="709" y="719" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">agreement</text>
+<rect x="842" y="644" width="306" height="94" rx="6" fill="#8A2635" stroke="#8A2635" stroke-width="1.5"/>
+<text x="995" y="678" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Commit response</text>
+<text x="995" y="700" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">Decision · receipt · UTC · audit ID</text>
+<text x="995" y="719" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">Version-bound · one review/invite</text>
+<rect x="842" y="505" width="306" height="93" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="995" y="538.5" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Review records</text>
+<text x="995" y="560.5" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">PDF + JSON for decisions</text>
+<text x="995" y="579.5" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Confirmed PDF only if confirmed</text>
+<rect x="842" y="350" width="306" height="110" rx="6" fill="#F9ECEE" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="995" y="392" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Project management · v0.4</text>
+<text x="995" y="414" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Tracker · CSV / ZIP · audit history</text>
+<text x="995" y="433" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Optional researcher-only SMTP</text>
+<rect x="52" y="645" width="306" height="93" rx="6" fill="#FFF3DC" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="205" y="678.5" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Review corrections</text>
+<text x="205" y="700.5" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Revise and issue a new version</text>
+<text x="205" y="719.5" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Preserve previous review</text>
+<path d="M205 234 L205 268" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M205 352 L205 385" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M358 435 L447 435" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="360.5" y="403" width="83" height="19" fill="white" rx="3"/>
+<text x="402" y="418" font-size="13" font-weight="600" fill="#5B6470" text-anchor="middle">share link</text>
+<path d="M600 485 L600 521" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M600 607 L600 625 L495 625 L495 644" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M600 607 L600 644" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M600 607 L600 625 L709 625 L709 644" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M495 738 L495 774 L995 774 L995 738" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M603 738 L603 774 L995 774 L995 738" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M757 691 L842 691" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M995 644 L995 598" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M995 505 L995 460" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M842 719 L800 719 L800 794 L205 794 L205 738" fill="none" stroke="#8A2635" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#redarrow)" stroke-linejoin="round"/>
+<rect x="437.2" y="775" width="125.6" height="19" fill="white" rx="3"/>
+<text x="500" y="790" font-size="13" font-weight="600" fill="#8A2635" text-anchor="middle">corrections only</text>
+<path d="M52 691 L41 691 L41 310 L52 310" fill="none" stroke="#8A2635" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#redarrow)" stroke-linejoin="round"/>
+<text x="32" y="880" font-size="13" font-weight="400" fill="#5B6470" text-anchor="start">Synthetic DEMO only. v0.4 candidate features are not confirmed running on MSI. Confirmation is not independent identity or scientific certification.</text></g></svg>

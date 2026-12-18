@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="title desc"><title id="title">RedSeal | Research member-checking use case</title><desc id="desc">Illustrative research workflow · researcher controls interpretation and revisions</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#68737F"/></marker><marker id="redarrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#8A2635"/></marker></defs><rect width="1200" height="660" fill="white"/><g font-family="Arial,Helvetica,sans-serif">
+<text x="32" y="40" font-size="27" font-weight="700" fill="#8A2635" text-anchor="start">RedSeal | Research member-checking use case</text>
+<text x="32" y="65" font-size="15" font-weight="400" fill="#5B6470" text-anchor="start">Illustrative research workflow · researcher controls interpretation and revisions</text>
+<path d="M32 80H1168" stroke="#D9DEE3" stroke-width="1.5"/>
+<rect x="32" y="100" width="1136" height="180" rx="10" fill="#F2F4F6" stroke="#B4BEC6" stroke-width="1.5"/>
+<text x="48" y="126" font-size="15" font-weight="700" fill="#5B6470" text-anchor="start">RESEARCHER PREPARATION · OUTSIDE REDSEAL</text>
+<rect x="58" y="145" width="330" height="106" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="223" y="185" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Interview recording</text>
+<text x="223" y="207" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Approved source data</text>
+<text x="223" y="226" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Researcher-managed transcription</text>
+<rect x="435" y="145" width="330" height="106" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="600" y="185" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">RedScribe / manual transcript</text>
+<text x="600" y="207" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Human accuracy review</text>
+<text x="600" y="226" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Retain source and final transcript</text>
+<rect x="812" y="145" width="330" height="106" rx="6" fill="#8A2635" stroke="#8A2635" stroke-width="1.5"/>
+<text x="977" y="185" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Prepare member-checking PDF</text>
+<text x="977" y="207" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">Pseudonymous case ID</text>
+<text x="977" y="226" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">Selected summary / approved excerpts</text>
+<path d="M388 198 L435 198" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M765 198 L812 198" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="32" y="316" width="1136" height="167" rx="10" fill="#F2F4F6" stroke="#B4BEC6" stroke-width="1.5"/>
+<text x="48" y="342" font-size="15" font-weight="700" fill="#5B6470" text-anchor="start">REDSEAL · DOCUMENT REVIEW</text>
+<rect x="58" y="357" width="330" height="94" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="223" y="391" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Assign exact PDF version</text>
+<text x="223" y="413" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Private / permissioned invitation</text>
+<text x="223" y="432" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Approved notice and declaration</text>
+<rect x="435" y="357" width="330" height="94" rx="6" fill="#EAF2F7" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="600" y="391" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Participant reviews</text>
+<text x="600" y="413" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Confirm / correction / decline</text>
+<text x="600" y="432" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Optional recorded signature</text>
+<rect x="812" y="357" width="330" height="94" rx="6" fill="#8A2635" stroke="#8A2635" stroke-width="1.5"/>
+<text x="977" y="391" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Record the decision</text>
+<text x="977" y="413" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">Version ID · hash · UTC</text>
+<text x="977" y="432" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">Verification PDF / JSON</text>
+<path d="M977 251 L977 296 L365 296 L365 357" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M388 404 L435 404" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M765 404 L812 404" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="32" y="510" width="1136" height="100" rx="10" fill="#F2F4F6" stroke="#B4BEC6" stroke-width="1.5"/>
+<text x="48" y="536" font-size="15" font-weight="700" fill="#5B6470" text-anchor="start">FOLLOW-UP · OUTSIDE REDSEAL</text>
+<rect x="58" y="547" width="330" height="50" rx="6" fill="#FFF3DC" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="223" y="578" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Review and revise when needed</text>
+<rect x="435" y="547" width="330" height="50" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="600" y="578" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Retain decision and audit trail</text>
+<rect x="812" y="547" width="330" height="50" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="977" y="578" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Human-led analysis / reporting</text>
+<path d="M977 451 L977 496 L365 496 L365 547" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M977 496 L600 496 L600 547" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M978 496 L978 547" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<text x="32" y="640" font-size="13" font-weight="400" fill="#5B6470" text-anchor="start">Conceptual workflow, not an automatic integration with RedScribe, NVivo or RedScrap. Real participant use requires appropriate approval and security gates.</text></g></svg>

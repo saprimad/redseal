@@ -1,5 +1,7 @@
 # Development increment — record management and research workflow
 
+**Reviewed 18 December 2026 (MYT).** See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the audited branch and deployment state.
+
 This increment is a development preview for synthetic DEMO only. Initial promotion of f057f59 was attempted on MSI and rolled back after a container startup permission failure; a dev-only packaging hotfix is awaiting an isolated runtime probe. This is not a production release.
 
 ## Implemented in this increment
@@ -35,11 +37,11 @@ Run:
 - Original HTTP smoke test and new management HTTP test passed against separately created synthetic local databases.
 - Subsequently, a compatible Chromium test binary was obtained: local public HTTPS/mobile BM signing and management browser flows passed. Synthetic on-disk v0.3 → v0.4 migration and legacy record access after rollback passed. Actual SMTP inbox delivery and external MSI phone verification remain pending.
 - A fresh nested DEMO data directory initially failed to initialise, so directory creation was fixed and HTTP tests rerun successfully.
-- No real participant data, actual SMTP recipient, credentials or deployment changes were used.
+- No real participant data, actual SMTP recipient or credentials were used in the local candidate tests. MSI deployment was subsequently attempted and rolled back as recorded below.
 
 ## MSI packaging hotfix (17 December 2026)
 
-The approved demo build succeeded, but startup returned `EACCES` on `/app/package.json` as non-root `node`. The updater intentionally sets `umask 077` for worktrees, and the previous Dockerfile copied files with their restrictive permissions while leaving them owned by root. The hotfix assigns copied source and manifests to `node`, creates `/app` with the correct ownership, and runs dependency install, build, runtime-read checks and start as that non-root user. The old v0.3 image was restored successfully. Validate the new image in a separate network-isolated container without the existing demo volume before promoting. Never remove the existing public gateway or reset permissions/volumes. The dev hotfix changes packaging only; Docker runtime verification on MSI is pending.
+The approved demo build succeeded, but startup returned `EACCES` on `/app/package.json` as non-root `node`. The updater intentionally sets `umask 077` for worktrees, and the previous Dockerfile copied files with their restrictive permissions while leaving them owned by root. The hotfix assigns copied source and manifests to `node`, creates `/app` with the correct ownership, and runs dependency install, build, runtime-read checks and start as that non-root user. The old v0.3 image was restored successfully. Validate the new image in a separate network-isolated container without the existing demo volume before promoting. Never remove the existing public gateway or reset permissions/volumes. The dev hotfix [329d307](https://github.com/saprimad/redseal/commit/329d30725cf4cc32159732a8f04e1f55deb99809) changes packaging only; Docker runtime verification on MSI is pending. The DEMO branch remains f057f59 and must not be equated with the running image. See [MSI_DEMO.md](MSI_DEMO.md) for the release probe and [AUTO_UPDATE.md](AUTO_UPDATE.md) for read-only inspection.
 
 ## Outstanding release gates
 

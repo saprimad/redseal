@@ -17,6 +17,8 @@
 - Do not deploy a real-data service, send participant invitations or import real research documents until the researcher explicitly approves the deployment and data-handling arrangements.
 
 ## Implementation and validation
+- Inspect PROJECT_STATUS.md and DEVELOPMENT_PROGRESS.md before altering release state. Use ROADMAP.md for outstanding work; distinguish branch heads from running revisions.
+- The MSI updater watches demo, including documentation-only commits. Keep documentation work off demo; do not promote an untested hotfix or modify live deployment as part of a documentation update.
 - Develop incrementally in a development branch; protect main from unreviewed changes.
 - Add and run automated tests for cross-participant access denial, expired/revoked invitations, duplicate submissions, document versioning, correction/reissue flows, upload validation and bilingual mobile usability.
 - Keep secrets in environment variables; provide a documented example configuration without real credentials.

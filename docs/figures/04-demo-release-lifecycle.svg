@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc"><title id="title">RedSeal | Controlled DEMO release lifecycle</title><desc id="desc">Release management, automated rollout and rollback · synthetic-data deployment only</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#68737F"/></marker><marker id="redarrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#8A2635"/></marker></defs><rect width="1200" height="720" fill="white"/><g font-family="Arial,Helvetica,sans-serif">
+<text x="32" y="40" font-size="27" font-weight="700" fill="#8A2635" text-anchor="start">RedSeal | Controlled DEMO release lifecycle</text>
+<text x="32" y="65" font-size="15" font-weight="400" fill="#5B6470" text-anchor="start">Release management, automated rollout and rollback · synthetic-data deployment only</text>
+<path d="M32 80H1168" stroke="#D9DEE3" stroke-width="1.5"/>
+<rect x="30" y="100" width="1140" height="220" rx="10" fill="#F2F4F6" stroke="#B4BEC6" stroke-width="1.5"/>
+<text x="46" y="126" font-size="15" font-weight="700" fill="#5B6470" text-anchor="start">REPOSITORY AND VALIDATION</text>
+<rect x="50" y="151" width="248" height="100" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="174" y="188" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">DEV candidate</text>
+<text x="174" y="210" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Application + packaging</text>
+<text x="174" y="229" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Exact source revision</text>
+<rect x="334" y="151" width="248" height="100" rx="6" fill="#FFF3DC" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="458" y="188" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Isolated probe</text>
+<text x="458" y="210" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Build · non-root start</text>
+<text x="458" y="229" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Synthetic storage · health</text>
+<rect x="618" y="151" width="248" height="100" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="742" y="188" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Review and approve</text>
+<text x="742" y="210" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Record test evidence</text>
+<text x="742" y="229" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Owner-approved promotion</text>
+<rect x="902" y="151" width="248" height="100" rx="6" fill="#8A2635" stroke="#8A2635" stroke-width="1.5"/>
+<text x="1026" y="188" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">DEMO branch</text>
+<text x="1026" y="210" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">Approved candidate commit</text>
+<text x="1026" y="229" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">Not proof of live version</text>
+<path d="M298 201 L334 201" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M582 201 L618 201" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M866 201 L902 201" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<text x="50" y="290" font-size="15" font-weight="600" fill="#8A2635" text-anchor="start">Do not promote until the exact candidate is tested. Documentation-only changes remain off DEMO.</text>
+<rect x="30" y="351" width="1140" height="313" rx="10" fill="#F2F4F6" stroke="#B4BEC6" stroke-width="1.5"/>
+<text x="46" y="377" font-size="15" font-weight="700" fill="#5B6470" text-anchor="start">MSI · AUTO-UPDATER</text>
+<rect x="50" y="397" width="248" height="100" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="174" y="434" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Check every 5 minutes</text>
+<text x="174" y="456" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Fetch origin/demo</text>
+<text x="174" y="475" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Compare running release label</text>
+<rect x="334" y="397" width="248" height="100" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="458" y="434" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Build tagged image</text>
+<text x="458" y="456" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Temporary worktree</text>
+<text x="458" y="475" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Retain previous image</text>
+<rect x="618" y="397" width="248" height="100" rx="6" fill="#8A2635" stroke="#8A2635" stroke-width="1.5"/>
+<text x="742" y="434" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Start + health check</text>
+<text x="742" y="456" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">Replace app only</text>
+<text x="742" y="475" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">Preserve named volume</text>
+<rect x="902" y="397" width="248" height="100" rx="6" fill="#E9F4EC" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="1026" y="434" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Healthy release</text>
+<text x="1026" y="456" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Verify running image/label</text>
+<text x="1026" y="475" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">External synthetic UAT</text>
+<rect x="334" y="545" width="248" height="90" rx="6" fill="#FFF3DC" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="458" y="577" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Build failure</text>
+<text x="458" y="599" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Keep running container</text>
+<text x="458" y="618" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Mark failed revision</text>
+<rect x="618" y="545" width="248" height="90" rx="6" fill="#FFF3DC" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="742" y="577" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Startup failure</text>
+<text x="742" y="599" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Attempt previous image rollback</text>
+<text x="742" y="618" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Mark failed revision</text>
+<rect x="902" y="545" width="248" height="90" rx="6" fill="#F2F4F6" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="1026" y="577" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Rollback limitation</text>
+<text x="1026" y="599" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Image restore is not</text>
+<text x="1026" y="618" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">database migration reversal</text>
+<path d="M1026 251 L1026 333 L278 333 L278 397" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M298 447 L334 447" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M582 447 L618 447" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M866 447 L902 447" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="863.8" y="419" width="40.4" height="19" fill="white" rx="3"/>
+<text x="884" y="434" font-size="13" font-weight="600" fill="#5B6470" text-anchor="middle">pass</text>
+<path d="M458 497 L458 545" fill="none" stroke="#8A2635" stroke-width="2"  marker-end="url(#redarrow)" stroke-linejoin="round"/>
+<rect x="437.8" y="516" width="40.4" height="19" fill="white" rx="3"/>
+<text x="458" y="531" font-size="13" font-weight="600" fill="#8A2635" text-anchor="middle">fail</text>
+<path d="M742 497 L742 545" fill="none" stroke="#8A2635" stroke-width="2"  marker-end="url(#redarrow)" stroke-linejoin="round"/>
+<rect x="721.8" y="516" width="40.4" height="19" fill="white" rx="3"/>
+<text x="742" y="531" font-size="13" font-weight="600" fill="#8A2635" text-anchor="middle">fail</text>
+<path d="M866 590 L902 590" fill="none" stroke="#68737F" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arrow)" stroke-linejoin="round"/>
+<text x="32" y="700" font-size="13" font-weight="400" fill="#5B6470" text-anchor="start">Recorded incident (17 Dec 2026): v0.4 startup failed; v0.3 restored. Isolated DEV Docker hotfix runtime probe remains pending in the audit.</text></g></svg>
