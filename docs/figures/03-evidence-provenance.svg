@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="745" viewBox="0 0 1200 745" role="img" aria-labelledby="title desc"><title id="title">RedSeal | Evidence and document provenance</title><desc id="desc">A verification response is linked to an exact immutable document version</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#68737F"/></marker><marker id="redarrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#8A2635"/></marker></defs><rect width="1200" height="745" fill="white"/><g font-family="Arial,Helvetica,sans-serif">
+<text x="32" y="40" font-size="27" font-weight="700" fill="#8A2635" text-anchor="start">RedSeal | Evidence and document provenance</text>
+<text x="32" y="65" font-size="15" font-weight="400" fill="#5B6470" text-anchor="start">A verification response is linked to an exact immutable document version</text>
+<path d="M32 80H1168" stroke="#D9DEE3" stroke-width="1.5"/>
+<rect x="30" y="100" width="1140" height="178" rx="10" fill="#F2F4F6" stroke="#B4BEC6" stroke-width="1.5"/>
+<text x="46" y="126" font-size="15" font-weight="700" fill="#5B6470" text-anchor="start">VERSION AND INVITATION LINEAGE</text>
+<rect x="50" y="146" width="240" height="100" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="170" y="183" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Project</text>
+<text x="170" y="205" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Project ID · title</text>
+<text x="170" y="224" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Template · notice (v0.4)</text>
+<rect x="330" y="146" width="240" height="100" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="450" y="183" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Assigned document</text>
+<text x="450" y="205" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Document ID · recipient ID</text>
+<text x="450" y="224" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Display title</text>
+<rect x="610" y="146" width="240" height="100" rx="6" fill="#8A2635" stroke="#8A2635" stroke-width="1.5"/>
+<text x="730" y="183" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Document version</text>
+<text x="730" y="205" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">Version ID · SHA-256</text>
+<text x="730" y="224" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">Storage key · original PDF</text>
+<rect x="890" y="146" width="260" height="100" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="1020" y="183" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Invitation</text>
+<text x="1020" y="205" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Invitation ID · token hash</text>
+<text x="1020" y="224" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Expiry · method · snapshots</text>
+<path d="M290 196 L330 196" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="286.25" y="162" width="47.5" height="19" fill="white" rx="3"/>
+<text x="310" y="177" font-size="13" font-weight="600" fill="#5B6470" text-anchor="middle">1 : N</text>
+<path d="M570 196 L610 196" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="566.25" y="162" width="47.5" height="19" fill="white" rx="3"/>
+<text x="590" y="177" font-size="13" font-weight="600" fill="#5B6470" text-anchor="middle">1 : N</text>
+<path d="M850 196 L890 196" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="846.25" y="162" width="47.5" height="19" fill="white" rx="3"/>
+<text x="870" y="177" font-size="13" font-weight="600" fill="#5B6470" text-anchor="middle">1 : N</text>
+<rect x="30" y="307" width="1140" height="173" rx="10" fill="#F2F4F6" stroke="#B4BEC6" stroke-width="1.5"/>
+<text x="46" y="333" font-size="15" font-weight="700" fill="#5B6470" text-anchor="start">RECORDED RESPONSE</text>
+<rect x="50" y="355" width="324" height="95" rx="6" fill="#EAF2F7" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="212" y="389.5" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Original PDF bytes</text>
+<text x="212" y="411.5" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Kept in private storage</text>
+<text x="212" y="430.5" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Hash checked when fetched</text>
+<rect x="438" y="355" width="324" height="95" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="600" y="389.5" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Audit events</text>
+<text x="600" y="411.5" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Event ID · entity ID · UTC</text>
+<text x="600" y="430.5" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Creation, revocation, review</text>
+<rect x="826" y="355" width="324" height="95" rx="6" fill="#8A2635" stroke="#8A2635" stroke-width="1.5"/>
+<text x="988" y="389.5" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Review</text>
+<text x="988" y="411.5" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">0 or 1 per invitation · decision</text>
+<text x="988" y="430.5" font-size="14" font-weight="400" fill="#FFF4F5" text-anchor="middle">Comments · UTC · optional signature</text>
+<path d="M730 246 L730 293 L330 293 L330 355" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="408.65" y="273" width="132.7" height="19" fill="white" rx="3"/>
+<text x="475" y="288" font-size="13" font-weight="600" fill="#5B6470" text-anchor="middle">storage reference</text>
+<path d="M1020 246 L1020 355" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="974.95" y="300" width="90.1" height="19" fill="white" rx="3"/>
+<text x="1020" y="315" font-size="13" font-weight="600" fill="#5B6470" text-anchor="middle">0..1 review</text>
+<path d="M826 402 L762 402" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<rect x="766.7" y="375" width="54.599999999999994" height="19" fill="white" rx="3"/>
+<text x="794" y="390" font-size="13" font-weight="600" fill="#5B6470" text-anchor="middle">events</text>
+<rect x="30" y="510" width="1140" height="180" rx="10" fill="#F2F4F6" stroke="#B4BEC6" stroke-width="1.5"/>
+<text x="46" y="536" font-size="15" font-weight="700" fill="#5B6470" text-anchor="start">AUTHENTICATED EXPORTS</text>
+<rect x="50" y="560" width="324" height="98" rx="6" fill="#FFFFFF" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="212" y="596" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Verification PDF / JSON</text>
+<text x="212" y="618" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Any saved decision</text>
+<text x="212" y="637" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Identifiers · hash · recorded method</text>
+<rect x="438" y="560" width="324" height="98" rx="6" fill="#E9F4EC" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="600" y="596" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Confirmed document</text>
+<text x="600" y="618" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Only confirmed reviews</text>
+<text x="600" y="637" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Original pages + confirmation page</text>
+<rect x="826" y="560" width="324" height="98" rx="6" fill="#F9ECEE" stroke="#A6B1BA" stroke-width="1.5"/>
+<text x="988" y="596" font-size="17" font-weight="700" fill="#202936" text-anchor="middle">Project CSV / ZIP · v0.4</text>
+<text x="988" y="618" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Version files · review evidence</text>
+<text x="988" y="637" font-size="14" font-weight="400" fill="#5B6470" text-anchor="middle">Manifest · project audit history</text>
+<path d="M988 450 L988 490 L330 490 L330 560" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M600 490 L600 560" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<path d="M988 490 L988 560" fill="none" stroke="#68737F" stroke-width="2"  marker-end="url(#arrow)" stroke-linejoin="round"/>
+<text x="32" y="725" font-size="13" font-weight="400" fill="#5B6470" text-anchor="start">Hash identifies the reviewed bytes; drawn signatures and audit records do not independently establish identity or confer statutory digital-signature status.</text></g></svg>

@@ -6,6 +6,20 @@ Review. Confirm. Seal.
 
 RedSeal is a self-hosted, mobile-friendly platform for remote document review and confirmation. Its current research-focused MVP supports participant validation (including transcript or interview-summary review, where appropriate) without requiring participant accounts or AI. The v0.4 development candidate also implements five configurable bilingual verification templates for research, academic, administrative, training and general review workflows. See [current status](PROJECT_STATUS.md) for the distinction between implemented features and the running DEMO.
 
+## Software workflow
+
+![RedSeal software workflow showing document preparation, bilingual participant review, three response choices and evidence export](docs/figures/01-redseal-workflow.svg)
+
+*Fig. 1. Version-bound document verification workflow. v0.4 candidate extensions are marked; deployment status is recorded separately.*
+
+## System architecture
+
+![RedSeal self-hosted logical architecture showing private application and isolated public participant gateway](docs/figures/02-system-architecture.svg)
+
+*Fig. 2. Self-hosted application, network boundaries, persistence and optional notification output.*
+
+Additional figures: [Evidence and document provenance](docs/figures/03-evidence-provenance.svg) · [DEMO release lifecycle](docs/figures/04-demo-release-lifecycle.svg) · [Research member-checking use case](docs/figures/05-research-member-checking.svg). See the [complete figure catalogue](docs/figures/README.md) for captions, sources and limitations.
+
 ## MVP scope
 
 ### Researcher workspace
@@ -89,6 +103,7 @@ No AI, transcription, automated qualitative coding or LLM integrations are in sc
 | [AUTO_UPDATE.md](AUTO_UPDATE.md) | Timer, health checks and failed-release handling |
 | [ROADMAP.md](ROADMAP.md) | Requirements, remaining v0.5 scope and production gates |
 | [AGENTS.md](AGENTS.md) | Development and research-data safeguards |
+| [Visual documentation](docs/figures/README.md) | Five editable workflow, architecture, evidence and deployment diagrams |
 
 ## Product roadmap
 
