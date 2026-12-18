@@ -2,7 +2,7 @@
 
 **Product direction:** Remote Document Verification — Review. Confirm. Seal.
 
-**Recorded:** 17 December 2026 (MYT)  
+**Recorded:** 17 December 2026 (MYT) — status reviewed 18 December 2026 (MYT)  
 **Status:** Planned requirements unless explicitly marked implemented or tested. This document is not a release authorisation, legal opinion, compliance certification or approval for live research data.
 
 ## 1. Baseline and product positioning
@@ -12,6 +12,19 @@ RedSeal v0.3 is a self-hosted, bilingual synthetic-data MVP for remote document 
 The v0.3 public participant-only DEMO has been promoted to `demo` (merge commit `76806d6`). The MSI deployment built successfully and passed its local gateway admin isolation check. On 17 December 2026 the server reported the public Funnel on HTTPS port 10000; ports 443 and 8443 were retained for existing services. A synthetic review verification PDF containing a confirmation declaration, drawn signature, timestamp, document version, audit ID and original document SHA-256 was inspected. The complete external/mobile flow with Tailscale disabled, public endpoint allowlist, confirmed-copy and JSON export checks have not all been independently verified. Public DEMO remains synthetic-only.
 
 **Workflow:** assign exact PDF version → create expiring individual invitation → recipient reviews and confirms, requests corrections or declines → record outcome and optional signature → export an evidence record and, for confirmed reviews, a combined document. Corrections must create new versions rather than silently overwrite existing evidence. Recipients must not be forced to agree.
+
+## Implementation status overlay (18 December 2026)
+
+The requirements below are retained for acceptance and traceability; do not interpret them all as outstanding work. [PROJECT_STATUS.md](PROJECT_STATUS.md) is the dated release register. [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md) records candidate details.
+
+| Requirement group | Current evidence / remainder |
+| --- | --- |
+| v0.4 tracker and record management | Candidate implemented. Tracker counts document rows and distinct recipients separately; archive revokes outstanding links; scoped synthetic cleanup implemented. Real-data erasure remains pending. |
+| v0.4 notifications | Single private researcher SMTP configuration, test action and durable outbox implemented. Real inbox test, per-event preferences and summaries outstanding. |
+| v0.4 privacy | Bilingual versioned notice and declaration snapshots implemented. Approved notice/terms, retention, access, withdrawal and incident procedures still required. |
+| v0.4 acceptance | Local 12-test/build/HTTP/browser/migration checks reported passed. MSI startup failed after promotion of f057f59; v0.3 restored. Dev Docker ownership fix awaits isolated probe and successful approved promotion. |
+| v0.5 templates and exports | Five presets with bilingual declaration snapshots, CSV, ZIP and project audit export implemented early in v0.4 candidate. Bulk upload, duplication, reminders, WhatsApp templates, organisation branding and improved audit/accessibility outstanding ([issue #3](https://github.com/saprimad/redseal/issues/3)). |
+| v0.6 | Production readiness remains unapproved ([issue #4](https://github.com/saprimad/redseal/issues/4)). |
 
 ## 2. v0.4 — Record Management, Notifications & Privacy Foundations
 
@@ -72,6 +85,8 @@ The v0.3 public participant-only DEMO has been promoted to `demo` (merge commit 
 - Add document integrity verification; consider stronger tamper-evident record signing or qualified digital-signature integration only after determining the relevant legal and operational requirements. A drawn image plus a hash is not a certified digital signature.
 
 ## 5. Malaysian law, privacy and ethics considerations
+
+Historical legal reference register retained from 17 December; this documentation update does not constitute a fresh legal review.
 
 These are implementation considerations and must be reassessed for each use context, jurisdiction, data controller and deployment. No current release is represented as PDPA-certified/compliant, legally binding for all purposes, government-authorised or a certified digital-signature service.
 

@@ -4,7 +4,7 @@
 
 Review. Confirm. Seal.
 
-RedSeal is a self-hosted, mobile-friendly platform for remote document review and confirmation. Its current research-focused MVP supports participant validation (including transcript or interview-summary review, where appropriate) without requiring participant accounts or AI. General-purpose verification templates for academic, administrative, training and other document-review workflows are planned; see the [product roadmap](ROADMAP.md).
+RedSeal is a self-hosted, mobile-friendly platform for remote document review and confirmation. Its current research-focused MVP supports participant validation (including transcript or interview-summary review, where appropriate) without requiring participant accounts or AI. The v0.4 development candidate also implements five configurable bilingual verification templates for research, academic, administrative, training and general review workflows. See [current status](PROJECT_STATUS.md) for the distinction between implemented features and the running DEMO.
 
 ## MVP scope
 
@@ -15,7 +15,7 @@ RedSeal is a self-hosted, mobile-friendly platform for remote document review an
 - Select acknowledgement, handwritten electronic signature, or both.
 - Monitor invitations and review decisions; revoke or reissue invitations.
 - Review correction requests and issue revised documents without overwriting prior records.
-- Export a branded PDF verification record and JSON record. For confirmed decisions, export a derived document containing the reviewed PDF pages followed by the RedSeal confirmation page; the original bytes stay unchanged. A project-level status report remains planned.
+- Export a branded PDF verification record and JSON record. For confirmed decisions, export a derived document containing the reviewed PDF pages followed by the RedSeal confirmation page; the original bytes stay unchanged. The v0.4 candidate adds a project-level tracker, CSV and ZIP/audit export, scoped record management and optional researcher-only notifications.
 
 ### Participant portal
 - Open the individual review invitation on a phone, tablet or computer.
@@ -44,16 +44,16 @@ Record the project ID, participant ID, document ID and version, SHA-256 hash of 
 
 A verification record documents a participant's submitted decision. It does not, by itself, certify the scientific accuracy of the research or establish the legal equivalence of a handwritten electronic signature to a qualified digital signature.
 
-## Proposed architecture
+## Implemented DEMO and proposed production architecture
 
 | Component | Technology |
 |---|---|
 | Application | Next.js, TypeScript |
 | Interface | Tailwind CSS |
-| Database | PostgreSQL |
-| Document storage | Private S3-compatible storage (e.g. MinIO) |
-| PDF viewing | PDF.js |
-| Deployment | Docker Compose, self-hosted |
+| Database | Embedded PGlite in DEMO; external PostgreSQL adapter untested |
+| Document storage | Private local filesystem in DEMO; S3-compatible adapter untested |
+| PDF viewing and export | PDF.js, pdf-lib |
+| Deployment | Docker Compose, Node.js 24, isolated optional participant gateway, MSI auto-updater |
 
 No AI, transcription, automated qualitative coding or LLM integrations are in scope.
 
@@ -70,28 +70,31 @@ No AI, transcription, automated qualitative coding or LLM integrations are in sc
 - Use synthetic documents and participants for demos, tests and public repository examples.
 - Production use with real participants requires appropriate institutional approval, security testing and an agreed data-handling process.
 
+## Current status — 18 December 2026 (MYT)
+
+- **Last recorded running MSI DEMO:** v0.3 following successful rollback from the v0.4 startup failure. Live server state has not been independently rechecked.
+- **Development candidate:** v0.4.0-dev.1 on `dev`, with tracker, record management, privacy snapshots, templates, notifications and project exports. Docker ownership hotfix awaits an isolated MSI runtime probe.
+- **DEMO branch:** v0.4 promotion merged via [PR #5](https://github.com/saprimad/redseal/pull/5), but branch promotion is not successful deployment.
+- **Production:** not approved. Synthetic documents only; no real participant data or invitations.
+
+## Documentation
+
+| Document | Purpose |
+| --- | --- |
+| [PROJECT_STATUS.md](PROJECT_STATUS.md) | Branch/release audit and next actions |
+| [DEVELOPMENT.md](DEVELOPMENT.md) | Local setup, workflows and testing |
+| [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md) | Implemented candidate, migration and recorded test results |
+| [MSI_DEMO.md](MSI_DEMO.md) | Deployment inspection, isolated hotfix and rollback precautions |
+| [PUBLIC_DEMO.md](PUBLIC_DEMO.md) | Participant-only gateway and short links |
+| [AUTO_UPDATE.md](AUTO_UPDATE.md) | Timer, health checks and failed-release handling |
+| [ROADMAP.md](ROADMAP.md) | Requirements, remaining v0.5 scope and production gates |
+| [AGENTS.md](AGENTS.md) | Development and research-data safeguards |
+
 ## Product roadmap
 
-The development candidate includes a first implementation of record management, notifications, notice/declaration snapshots, and project exports. See [DEVELOPMENT_PROGRESS.md](DEVELOPMENT_PROGRESS.md) for the implemented scope, tests and remaining release gates.
+- **v0.3:** version-bound bilingual review and opt-in public participant gateway.
+- **v0.4.0-dev.1:** implemented synthetic candidate; successful MSI rollout and SMTP testing pending.
+- **v0.5:** five templates and CSV/ZIP exports already implemented in the candidate; bulk workflow, reminders, branding and remaining reporting still planned.
+- **v0.6:** security, identity and data governance, independent testing and production readiness.
 
-See [ROADMAP.md](ROADMAP.md) for the recorded requirements, release gates and Malaysian legal/privacy considerations:
-
-- **v0.4 (planned):** Record management, participant/recipient tracker, researcher email notifications and privacy foundations.
-- **v0.5 (planned):** General verification templates, bulk workflow, reminders and project export.
-- **v0.6 (planned):** Security assessment, identity and data controls, and production readiness.
-
-These are planned features, not current release capabilities. RedSeal does not claim PDPA certification, independent identity verification or statutory digital-signature certification. Continue to use synthetic documents in DEMO until an appropriate production deployment and institutional/data-handling approvals are in place.
-
-## Development milestones
-
-1. Project setup, data model and researcher authentication.
-2. Document upload, document hashing, versioning and individual invitation generation.
-3. Bilingual mobile participant portal and confirmation methods.
-4. Correction workflow, dashboard, verification records and PDF export.
-5. End-to-end tests, access-control tests and synthetic-data demo.
-6. Deployment and researcher acceptance testing before any real research data is used.
-
-## Status
-
-Version 0.3: synthetic-data MVP implemented on the `dev` branch. Core tests, Next.js build, HTTP integration and mobile browser review flow passed locally. See [DEVELOPMENT.md](DEVELOPMENT.md) for setup, test commands and limitations. See [PUBLIC_DEMO.md](PUBLIC_DEMO.md) for the opt-in public participant-only DEMO gateway and shorter invitation links. Production deployment, external PostgreSQL and S3 integration testing, operational hardening and institutional approval remain pending. Do not upload real participant data yet.
-
+RedSeal does not claim PDPA certification, independent identity verification, DocuSign integration or statutory digital-signature certification. A recorded confirmation is evidence of the submitted decision, not independent certification of the person, document's scientific validity or legal effect.
