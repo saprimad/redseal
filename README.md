@@ -6,6 +6,14 @@ Review. Confirm. Seal.
 
 RedSeal is a self-hosted, mobile-friendly platform for remote document review and confirmation. Its current research-focused MVP supports participant validation (including transcript or interview-summary review, where appropriate) without requiring participant accounts or AI. The v0.4 development candidate also implements five configurable bilingual verification templates for research, academic, administrative, training and general review workflows. See [current status](https://github.com/saprimad/redseal/blob/dev/PROJECT_STATUS.md) for the distinction between implemented features and the running DEMO.
 
+## Software workflow
+
+![RedSeal workflow diagram](https://raw.githubusercontent.com/saprimad/redseal/dev/docs/figures/01-redseal-workflow.svg)
+
+*Fig. 1. Researcher preparation, bilingual review, response recording and evidence export. v0.4 extensions are marked; this diagram is not a production-readiness claim.*
+
+[View all five workflow and architecture diagrams in the DEV documentation](https://github.com/saprimad/redseal/tree/dev/docs/figures).
+
 ## MVP scope
 
 ### Researcher workspace
